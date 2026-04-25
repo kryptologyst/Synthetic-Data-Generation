@@ -1,0 +1,81 @@
+# Default configuration for synthetic data generation
+
+# Paths
+paths:
+  data_dir: "data"
+  output_dir: "outputs"
+  assets_dir: "assets"
+  models_dir: "models"
+  logs_dir: "logs"
+
+# Experiment settings
+experiment:
+  name: "synthetic_data_generation"
+  random_seed: 42
+  device: "auto"  # auto, cuda, mps, cpu
+  num_workers: 4
+
+# Data settings
+data:
+  n_samples: 1000
+  n_features: 10
+  n_informative: 5
+  n_redundant: 2
+  n_classes: 2
+  noise: 0.1
+  class_sep: 1.0
+  
+# Privacy settings
+privacy:
+  epsilon: 1.0
+  delta: 1e-5
+  k_anonymity: 5
+  hash_salt: "synthetic_data_salt_2024"
+  
+# Model settings
+models:
+  ctgan:
+    epochs: 100
+    batch_size: 500
+    generator_lr: 2e-4
+    discriminator_lr: 2e-4
+    generator_decay: 1e-6
+    discriminator_decay: 1e-6
+    discriminator_steps: 1
+    verbose: true
+    
+  tvae:
+    epochs: 100
+    batch_size: 500
+    lr: 1e-3
+    beta: 1.0
+    verbose: true
+    
+  gaussian_copula:
+    enforce_min_max_values: true
+    enforce_rounding: true
+    
+# Evaluation settings
+evaluation:
+  test_size: 0.2
+  cv_folds: 5
+  metrics:
+    - "mutual_information"
+    - "statistical_distance"
+    - "privacy_risk"
+    - "utility_score"
+    
+# Logging settings
+logging:
+  level: "INFO"
+  log_file: null  # null for timestamp-based naming
+  log_dir: "logs"
+  
+# Demo settings
+demo:
+  streamlit:
+    port: 8501
+    host: "localhost"
+  gradio:
+    port: 7860
+    share: false
